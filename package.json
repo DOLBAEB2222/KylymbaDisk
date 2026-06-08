@@ -1,0 +1,45 @@
+{
+  "name": "kylymba-disk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Self-hosted high-performance file storage with neon-violet UI",
+  "type": "module",
+  "workspaces": [
+    "server",
+    "web"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,web -c green,magenta \"npm run dev -w server\" \"npm run dev -w web\"",
+    "dev:server": "npm run dev -w server",
+    "dev:web": "npm run dev -w web",
+    "build": "npm run build -w server && npm run build -w web",
+    "start": "npm run start -w server",
+    "test": "npm run test -w server && npm run test -w web",
+    "lint": "npm run lint -w server && npm run lint -w web",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md,css,html}\"",
+    "db:migrate": "npm run db:migrate -w server",
+    "db:seed": "npm run db:seed -w server",
+    "db:reset": "npm run db:reset -w server",
+    "agent": "npm run agent -w server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "prettier": "^3.4.2",
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "allowScripts": {
+    "esbuild@0.18.20": true,
+    "esbuild@0.19.12": true,
+    "esbuild@0.28.0": true,
+    "esbuild@0.21.5": true,
+    "esbuild@0.25.12": true,
+    "@tensorflow/tfjs-node@4.22.0": true,
+    "argon2@0.41.1": true,
+    "blake3@2.1.7": true,
+    "ffmpeg-static@5.3.0": true,
+    "sharp@0.34.5": true
+  }
+}
