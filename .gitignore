@@ -5,3 +5,5 @@ thumbnails
 *.log
 dist
 build
+storage/
+data/
